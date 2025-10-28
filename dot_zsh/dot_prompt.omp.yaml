@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+
+version: 3
+final_space: true
+upgrade:
+  source: cdn
+  interval: 24h
+  auto: true
+  notice: true
+blocks:
+  - type: prompt
+    alignment: left
+    segments:
+      - properties:
+          style: letter
+        template: '{{ .Path }}'
+        foreground: lightGreen
+        type: path
+        style: plain
+      - properties:
+          branch_icon: ''
+          branch_gone_icon: ''
+          fetch_status: true
+          untracked_modes:
+            '/Users/user/Projects/oh-my-posh/': no
+          source: cli
+        # template: '<#ffffff>on</> {{ .HEAD }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }} '
+        template: ' <#ffffff>on</> {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <#ffdf00>{{ .Working.String }}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <#00ff00>{{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }}'
+        type: git
+        style: plain
+      - template: ' >'
+        foreground: '#FFD54F'
+        type: text
+        style: plain

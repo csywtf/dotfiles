@@ -1,0 +1,31 @@
+source $ZDOTDIR/.zsh_aliases.zsh
+
+setopt extendedglob
+
+# Lazy-load (autoload) Zsh function files from a directory.
+ZFUNCDIR=${ZDOTDIR:-$HOME}/.zfunctions
+fpath=($ZFUNCDIR $fpath)
+autoload -Uz $ZFUNCDIR/*(.:t)
+
+# If antidote does not exist, clone it
+if [ ! -d "$ZDOTDIR/.antidote" ]; then
+  git clone --depth=1 https://github.com/mattmc3/antidote.git ${ZDOTDIR:-~}/.antidote
+fi
+
+source $ZDOTDIR/.antidote/antidote.zsh
+antidote load
+
+export KUBE_EDITOR="code -w"
+export VOLTA_HOME="$HOME/.volta"
+
+export PATH="$VOLTA_HOME/bin:$PATH"
+export PATH="$PATH:$HOME/.rd/bin"
+export PATH="$PATH:$(go env GOPATH)/bin"
+export PATH="$PATH:$HOME/.local/bin"
+
+for file in $ZDOTDIR/.ztools/*.zsh; do
+  # Check if the file exists to avoid errors if no .zsh files are present
+  [ -e "$file" ] && source "$file"
+done
+
+eval "$(oh-my-posh init zsh --config $ZDOTDIR/.prompt.omp.yaml)"

@@ -1,0 +1,53 @@
+alias conf="code ${ZDOTDIR:-$HOME/.zshrc}"
+alias src="exec zsh"
+
+alias dev="cd ~/Dev"
+alias aa="cd ~/Dev/AmericanAirlines"
+alias o="open ."
+alias ls="eza --long --header --no-permissions --no-user --modified --time-style=relative --group-directories-first"
+alias lsa="ls --all"
+alias fix="fuck"
+alias ibm="ibmcloud"
+alias secret="node -e \"console.log(crypto.randomBytes(32).toString('hex'))\""
+alias cloc="tokei -t=Typescript,TSX,Javascript,JSX,CSS,Markdown,SQL -s=code"
+alias fixwatchman="watchman watch-del \$(pwd) ; watchman watch-project \$(pwd)"
+
+### GIT ###
+alias gitconf="git config --file ./.gitconfig"
+alias co="git checkout"
+alias com="git checkout \$(get_parent_branch)"
+alias log="GIT_PAGER=cat git log \$(get_parent_branch).. --graph --pretty=oneline --abbrev-commit --max-count=20"
+alias loga="GIT_PAGER=cat git log --graph --pretty=oneline --abbrev-commit --max-count=20"
+alias logb="log --branches"
+alias logab="loga --branches"
+alias logg="GIT_PAGER=cat git log \$(get_parent_branch).. --graph --pretty=oneline --abbrev-commit --max-count=40"
+alias logga="GIT_PAGER=cat git log --graph --pretty=oneline --abbrev-commit --max-count=40"
+alias loggb="logg --branches"
+alias loggab="logga --branches"
+alias loggg="GIT_PAGER=cat git log \$(get_parent_branch).. --graph --pretty=oneline --abbrev-commit --max-count=60"
+alias loggga="GIT_PAGER=cat git log --graph --pretty=oneline --abbrev-commit --max-count=60"
+alias logggb="loggg --branches"
+alias logggab="loggga --branches"
+alias push="git push"
+alias add="git add"
+alias lsb="GIT_PAGER=cat git branch -a"
+alias stash="git stash push --include-untracked"
+alias stashl="GIT_PAGER=cat git stash list"
+alias stashp="git stash pop"
+alias rall="git restore :/"
+alias ralls="git restore --staged :/"
+
+### GIT TOWN ###
+alias sync="git town sync"
+alias hack="git town hack"
+alias ship="git town ship"
+alias cont="git town continue"
+alias undo="git town undo"
+
+### GITHUB ###
+alias repo="gh repo view -w"
+alias pullrequest="gh pr view -w"
+
+### PYTHON ###
+alias python="python3"
+alias pip="pip3"

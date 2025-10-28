@@ -1,0 +1,7 @@
+if [ -t 1 ]; then
+  # If output is stdout, log with newline
+  node -e "console.log(Math.random().toFixed(4))"
+else
+  # If output is not stdout (pipe), log without newline
+  node -e "process.stdout.write(Math.random().toFixed(4))"
+fi
